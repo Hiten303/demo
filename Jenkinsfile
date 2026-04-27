@@ -74,7 +74,7 @@ pipeline {
                 powershell """
                     \$reportDir = "${REPORTS_DIR}"
                     New-Item -ItemType Directory -Force -Path \$reportDir | Out-Null
-                    venv\\Scripts\\robot -d "\$reportDir" tests
+                    venv\\Scripts\\robot -d "\$reportDir" test/functional
                     \$exitCode = \$LASTEXITCODE
                     if (\$exitCode -eq 1) {
                         throw "Robot Framework encountered a critical error!"

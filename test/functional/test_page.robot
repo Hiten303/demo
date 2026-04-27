@@ -62,4 +62,5 @@ TC08 search invalid product
       [Tags]  Negative
       Seach Product   cricket pitch
       Page Should Contain    No results found for “cricket pitch”.
-      
+
+
