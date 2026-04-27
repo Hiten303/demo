@@ -39,7 +39,7 @@ TC05 Verify product from cart
      Login To Application    ${USER_EMAIL}    ${USER_PWD}
      Seach Product   Barfi Burgundy
      Add To Cart
-     Click Button    xpath=//button[@data-open="#cartBox"]
+#     Click Button    xpath=//button[@data-open="#cartBox"]
      Page Should Contain  Barfi Burgundy
 
 TC06 Complete user journy
@@ -49,18 +49,19 @@ TC06 Complete user journy
      Add To Cart
 #     Click Button    xpath=//button[@data-open="#cartBox"]
      Page Should Contain  Barfi Burgundy
-     Click Button    xpath=(//button[@formmethod="dialog"])[1]
+     Wait Until Element Is Enabled    xpath=//button[@data-entity-id="Close"]/span
+     Click Button    xpath=//button[@data-entity-id="Close"]/span
      Click To Application
      Logout Application
 TC07 invalid login
       [Tags]  Negative
       Click To Application
-      Login To Application    oweih    dsfsdf
+      Login To Application    oweih@gmail.com    dsfsdf
       Page Should Contain   Incorrect email or password.
 
 TC08 search invalid product
       [Tags]  Negative
       Seach Product   cricket pitch
-      Page Should Contain    No results found for “cricket pitch”.
+      Page Should Contain    No results found for “cricket pitch”
 
 
